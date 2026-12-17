@@ -5,11 +5,8 @@ vim.opt.tabstop = 4
 vim.pack.add({
     "https://github.com/guns/vim-sexp",
     "https://github.com/tpope/vim-repeat",
-    "https://github.com/nvim-treesitter/nvim-treesitter",
     "https://github.com/jpalardy/vim-slime"
 })
-
-require("nvim-treesitter").install({ "commonlisp", "scheme" })
 
 vim.g.slime_target = "wezterm"
 vim.g.slime_default_config = { pane_direction = "right" }
@@ -24,6 +21,9 @@ vim.api.nvim_create_autocmd("FileType", {
     end,
 })
 
+-- Parsers in stdpath("data")/site/parser, queries in site/queries/<lang>.
+vim.treesitter.language.register("commonlisp", "lisp")
+
 vim.api.nvim_create_autocmd("FileType", {
     desc = "Starts treesitter for filetypes with a parser installed; otherwise, silently skips.",
     callback = function() pcall(vim.treesitter.start) end,
@@ -35,3 +35,15 @@ if vim.env.SSH_CONNECTION or vim.env.SSH_CLIENT then
     vim.opt.termguicolors = false
     vim.opt.guicursor = ''
 end
+
+-- Diagonstics not visible in buffer; view on demand with
+-- <C-w>d (float at cursor) or [d / ]d
+vim.diagnostic.config({
+    virtual_text = false,
+    virtual_lines = false,
+    signs = false,
+    underline = false,
+    update_in_insert = false,
+})
+
+vim.lsp.enable({ "tinymist" })
