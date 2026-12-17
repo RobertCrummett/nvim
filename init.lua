@@ -5,8 +5,10 @@ vim.opt.tabstop = 4
 vim.pack.add({
     "https://github.com/guns/vim-sexp",
     "https://github.com/tpope/vim-repeat",
+    "https://github.com/tpope/vim-fugitive",
     "https://github.com/jpalardy/vim-slime"
 })
+-- To remove a plugin, vim.pack.del({ "..." })
 
 vim.g.slime_target = "wezterm"
 vim.g.slime_default_config = { pane_direction = "right" }
