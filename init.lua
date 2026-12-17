@@ -46,4 +46,4 @@ vim.diagnostic.config({
     update_in_insert = false,
 })
 
-vim.lsp.enable({ "tinymist" })
+vim.lsp.enable({ "tinymist", "cl-lsp", "clangd", "lua_ls" })
