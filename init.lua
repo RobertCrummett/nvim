@@ -13,17 +13,8 @@ vim.pack.add({
 
 vim.g.slime_target = "wezterm"
 vim.g.slime_default_config = { pane_direction = "right" }
-
--- Common Lisp goes through Conjure, which talks to a Swank server inside SBCL. Opening a .lisp file
--- connects to one already listening on port 4005; :Swank starts one and connects once it is up.
--- \er evaluates the top-level form, \ee the form under the cursor, K describes a symbol, \ls opens
--- the log of results; the rest is in :help conjure-client-common-lisp-swank and :ConjureSchool.
 vim.g["conjure#filetypes"] = { "lisp" } -- Scheme and Clojure stay with vim-slime.
 
--- The SBCL is Roswell's, because Roswell has Quicklisp. Roswell reads every --eval before running
--- any, so the second names Swank's function through uiop:symbol-call: its package does not exist
--- yet. Conjure drops what is sent before its connection is open, so instead of waiting for the
--- first evaluation, :Swank connects when SBCL creates the file `ready`, right after Swank starts.
 vim.api.nvim_create_user_command("Swank", function()
     local buf, ready = vim.api.nvim_get_current_buf(), vim.fn.tempname()
     local cmd = { "ros", "run", "--eval", "(ql:quickload :swank :silent t)", "--eval",
@@ -82,7 +73,6 @@ end
 
 -- Language servers are off: treesitter does the colours. The configs in lsp/ stay; start one for
 -- the session with :lsp enable clangd (or lua_ls, tinymist, etc).
-
 vim.lsp.config['*'] = {
     capabilities = {
         textDocument = {
