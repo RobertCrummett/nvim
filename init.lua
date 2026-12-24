@@ -82,3 +82,13 @@ end
 
 -- Language servers are off: treesitter does the colours. The configs in lsp/ stay; start one for
 -- the session with :lsp enable clangd (or lua_ls, tinymist, etc).
+
+vim.lsp.config['*'] = {
+    capabilities = {
+        textDocument = {
+             semanticTokens = { multilineTokenSupport = true }
+        }
+    },
+    root_markers = { '.git' },
+}
+vim.diagnostic.config({ virtual_lines = true })
