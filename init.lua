@@ -82,3 +82,9 @@ vim.lsp.config['*'] = {
     root_markers = { '.git' },
 }
 vim.diagnostic.config({ virtual_lines = true })
+
+-- Scheme's is on wherever the native port is built: it colours nothing. K describes a name,
+-- Ctrl-] goes to its definition, grr lists its references.
+if vim.fn.executable(vim.lsp.config.mechanics.cmd[1]) == 1 then
+    vim.lsp.enable("mechanics")
+end
